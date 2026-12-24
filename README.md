@@ -2,9 +2,21 @@
 
 Manage per-user feature assignments from trusted server code. Each feature is off until assigned. The plugin registers no public management routes and keeps assignments out of Better Auth's public user and session responses.
 
+## Installation
+
+Install the plugin in your Better Auth server project with npm or pnpm.
+
+```sh
+npm install @kamaalio/better-auth-features
+# or
+pnpm add @kamaalio/better-auth-features
+```
+
+The plugin requires `better-auth` version `^1.7.32` as a peer dependency. If you're setting up a new project, add `"better-auth@^1.7.32"` to the same command.
+
 ## Setup
 
-Install `better-auth` and `@kamaalio/better-auth-features`. Define each feature in its own file and register it once. TypeScript rejects empty or whitespace-only literals for the ID, title and description in `defineFeature`. Runtime checks also cover dynamic strings and JavaScript callers. Feature IDs must be unique. They are case-sensitive and preserved exactly.
+Define each feature in its own file and register it once. TypeScript rejects empty or whitespace-only literals for the ID, title and description in `defineFeature`. Runtime checks also cover dynamic strings and JavaScript callers. Feature IDs must be unique. They are case-sensitive and preserved exactly.
 
 ```ts
 import { betterAuth } from 'better-auth';
