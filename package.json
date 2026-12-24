@@ -29,7 +29,6 @@
     "format:check": "oxfmt --check",
     "lint": "oxlint",
     "prepack": "pnpm run compile",
-    "prepare": "husky",
     "test:watch": "vitest"
   },
   "dependencies": {
@@ -40,8 +39,6 @@
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "better-auth": "^1.7.32",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.1",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "oxlint-tsgolint": "^7.1.2000",
@@ -50,10 +47,6 @@
   },
   "peerDependencies": {
     "better-auth": "^1.7.32"
-  },
-  "lint-staged": {
-    "*.{js,mjs,cjs,ts}": "pnpm run lint",
-    "*": "oxfmt --no-error-on-unmatched-pattern"
   },
   "devEngines": {
     "packageManager": {
