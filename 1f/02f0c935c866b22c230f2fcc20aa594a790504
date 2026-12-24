@@ -1,0 +1,19 @@
+README.md
+  s_3ab4ce4a1fa325::t_2b4ceb15afce2c 5-16,19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1f02f0c935c866b22c230f2fcc20aa594a790504",
+  "prompts": {},
+  "sessions": {
+    "s_3ab4ce4a1fa325": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a931-a152-75f3-921b-27c4cb2d221c",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
