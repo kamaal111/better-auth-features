@@ -3,5 +3,14 @@ import { defineConfig } from 'oxfmt';
 
 export default defineConfig({
   ...kamaalOxfmtStyle,
-  ignorePatterns: ['.agents/**', '.codex/**', 'dist', 'pnpm-lock.yaml', '.env', 'test/fixtures/**', 'CHANGELOG.md'],
+  ignorePatterns: [
+    '.agents/**',
+    '.codex/**',
+    'dist',
+    'pnpm-lock.yaml',
+    '.env',
+    'test/fixtures/**',
+    'CHANGELOG.md',
+    '.release-please-manifest.json',
+  ],
 });
