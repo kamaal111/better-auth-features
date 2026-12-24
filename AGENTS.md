@@ -5,3 +5,4 @@ linting, type-checking, testing, compilation, and publishing. Do not invoke `pnp
 there is no applicable Justfile recipe.
 
 Before sending a final response for a completed change, run `just ready` and require it to pass.
+This checks formatting, linting, and types and runs the test suite, matching CI.
