@@ -33,7 +33,23 @@ export const auth = betterAuth({
 });
 ```
 
-Generate, review and apply the Better Auth migration. The user field `enabledFeatures` maps to the `enabled_features` JSON column. Backfill missing values with `[]` and preserve existing assignments. Your adapter must support JSON equality and conditional updates.
+## Set up your database
+
+The plugin stores feature IDs in a JSON array on each user. For example, `[]` means no features are enabled and `["report_preview"]` enables the preview above.
+
+**Using Better Auth’s built-in database adapter?** Run this from your project root and review the changes before confirming.
+
+```sh
+npx auth@latest migrate
+```
+
+**Using Drizzle?** Add `enabledFeatures` to your existing user table. For example, with SQLite and `text` from `drizzle-orm/sqlite-core`, add this field alongside `email` and `name`.
+
+```ts
+enabledFeatures: text('enabled_features', { mode: 'json' }).$type<string[]>().notNull().default([]),
+```
+
+Run `npx drizzle-kit generate`, review the generated SQL, then run `npx drizzle-kit migrate`. If you already store assignments, point the field at the existing column.
 
 ## Assign a feature
 

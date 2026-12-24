@@ -89,7 +89,6 @@ export function features<const T extends readonly [FeatureDefinition, ...Feature
         fields: {
           enabledFeatures: {
             type: 'json',
-            fieldName: 'enabled_features',
             required: true,
             defaultValue: (): string[] => [],
             input: false,

@@ -27,6 +27,10 @@ async function setup() {
   return { auth, database };
 }
 
+test('leaves physical column naming to the adapter', () => {
+  expect(plugin.schema.user.fields.enabledFeatures).not.toHaveProperty('fieldName');
+});
+
 test('preserves application-defined IDs exactly', () => {
   const ids = ['earlyAccess', 'early-access', 'Reports.V2', 'reports.v2'] as const;
 
@@ -99,17 +103,17 @@ test('rejects ambiguous users and conflicting writes without retrying', async ({
   onTestFinished(() => database.close());
 
   const insert = database.prepare(
-    'INSERT INTO user (id,name,email,emailVerified,createdAt,updatedAt,enabled_features) VALUES (?,?,?,0,1,1,?)',
+    'INSERT INTO user (id,name,email,emailVerified,createdAt,updatedAt,enabledFeatures) VALUES (?,?,?,0,1,1,?)',
   );
 
   insert.run('one', 'First', email, '["retired"]');
   expect(await auth.api.listUserFeatures({ body: { email } })).toEqual([]);
-  expect(database.prepare('SELECT enabled_features FROM user').get()).toMatchObject({
-    enabled_features: '["retired"]',
+  expect(database.prepare('SELECT enabledFeatures FROM user').get()).toMatchObject({
+    enabledFeatures: '["retired"]',
   });
   await auth.api.assignFeature({ body });
-  expect(database.prepare('SELECT enabled_features FROM user').get()).toMatchObject({
-    enabled_features: JSON.stringify([first.id]),
+  expect(database.prepare('SELECT enabledFeatures FROM user').get()).toMatchObject({
+    enabledFeatures: JSON.stringify([first.id]),
   });
   database.exec('CREATE TRIGGER conflict BEFORE UPDATE ON user BEGIN SELECT RAISE(IGNORE); END');
   await expect(auth.api.removeFeature({ body })).rejects.toMatchObject({ status: 'CONFLICT' });
