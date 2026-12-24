@@ -1,0 +1,22 @@
+test/features.test.ts
+  s_4205944e1c69d0::t_4306939c217e13 30-33,106,111-112,115-116
+README.md
+  s_4205944e1c69d0::t_4306939c217e13 38-52
+  s_4205944e1c69d0::t_adb5cb152860bf 36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fdf7c8176987a5b17128705ee99ae09b0f42ea15",
+  "prompts": {},
+  "sessions": {
+    "s_4205944e1c69d0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a89e-2b28-77a2-9a0d-91b7408206c2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
