@@ -4,7 +4,7 @@ Manage per-user feature assignments from trusted server code. Each feature is of
 
 ## Setup
 
-Install `better-auth` and `@kamaalio/better-auth-features`. Define each feature in its own file and register it once. TypeScript rejects empty or whitespace-only literals for the ID, title and description in `defineFeature`. Runtime checks also cover dynamic strings and JavaScript callers. IDs must be unique. They are case-sensitive and preserved exactly.
+Install `better-auth` and `@kamaalio/better-auth-features`. Define each feature in its own file and register it once. TypeScript rejects empty or whitespace-only literals for the ID, title and description in `defineFeature`. Runtime checks also cover dynamic strings and JavaScript callers. Feature IDs must be unique. They are case-sensitive and preserved exactly.
 
 ```ts
 import { betterAuth } from 'better-auth';
