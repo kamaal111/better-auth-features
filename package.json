@@ -1,6 +1,6 @@
 {
   "name": "@kamaalio/better-auth-features",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Server-only per-user feature assignments for Better Auth.",
   "license": "MIT",
   "repository": {

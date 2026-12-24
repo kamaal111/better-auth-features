@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/kamaal111/better-auth-features/compare/0.1.2...0.2.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* Map enabledFeatures to the existing enabled_features column or rename it before deploying to preserve assignments.
+
+### Bug Fixes
+
+* let adapters map the enabledFeatures field ([81ff77c](https://github.com/kamaal111/better-auth-features/commit/81ff77cafcb458cc8a610d67a7d0374d68b5b487))
+
 ## [0.1.2](https://github.com/kamaal111/better-auth-features/compare/0.1.1...0.1.2) (2026-12-24)
 
 
