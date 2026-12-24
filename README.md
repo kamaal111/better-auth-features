@@ -1,10 +1,10 @@
 # better-auth-features
 
-Manage per-user feature assignments from trusted server code. Each feature is off until assigned. The plugin registers no public management routes and keeps assignments out of Better Auth's public user and session responses.
+Enable features for individual Better Auth users. Features start off for everyone. Only server code can manage assignments.
 
-## Installation
+## Install
 
-Install the plugin in your Better Auth server project with npm or pnpm.
+Requires `better-auth@^1.7.32`.
 
 ```sh
 npm install @kamaalio/better-auth-features
@@ -12,51 +12,89 @@ npm install @kamaalio/better-auth-features
 pnpm add @kamaalio/better-auth-features
 ```
 
-The plugin requires `better-auth` version `^1.7.32` as a peer dependency. If you're setting up a new project, add `"better-auth@^1.7.32"` to the same command.
+## Register a feature
 
-## Setup
-
-Define each feature in its own file and register it once. TypeScript rejects empty or whitespace-only literals for the ID, title and description in `defineFeature`. Runtime checks also cover dynamic strings and JavaScript callers. Feature IDs must be unique. They are case-sensitive and preserved exactly.
+Add the plugin to your existing Better Auth configuration. Give each feature a unique, case-sensitive ID and a nonblank title and description.
 
 ```ts
 import { betterAuth } from 'better-auth';
 import { defineFeature, features } from '@kamaalio/better-auth-features';
 
-const preview = defineFeature({
+export const preview = defineFeature({
   id: 'report_preview',
   title: 'Report preview',
   description: 'Try the new report before release.',
 });
 
-const flags = features([preview]);
-const auth = betterAuth({
-  // Use your existing database configuration.
+export const flags = features([preview]);
+export const auth = betterAuth({
+  // Keep your existing database configuration.
   plugins: [flags],
 });
 ```
 
-Generate and review the Better Auth migration before enabling the plugin. The user field `enabledFeatures` maps to `enabled_features`, a JSON array of strings. Backfill existing users with `[]` if needed. Preserve existing assignments if the column already exists.
+Generate, review and apply the Better Auth migration. The user field `enabledFeatures` maps to the `enabled_features` JSON column. Backfill missing values with `[]` and preserve existing assignments. Your adapter must support JSON equality and conditional updates.
+
+## Assign a feature
+
+Run this in a trusted server script or after authorizing an admin. The plugin exposes no public management routes and does not check the caller's permissions.
+
+```ts
+import { auth, preview } from './auth';
+
+const email = 'alex@example.com';
+await auth.api.assignFeature({ body: { email, featureId: preview.id } });
+```
+
+## Check a feature in a request
+
+Pass the incoming `Request` headers to Better Auth to identify the signed-in user. The plugin keeps assignments out of public user and session responses, so use the session email to look them up on the server.
+
+```ts
+import { auth, preview } from './auth';
+
+export async function GET(request: Request) {
+  const session = await auth.api.getSession({ headers: request.headers });
+  if (!session) return new Response('Sign in required', { status: 401 });
+
+  const enabled = await auth.api.listUserFeatures({
+    body: { email: session.user.email },
+  });
+  if (!enabled.some(feature => feature.id === preview.id)) {
+    return new Response('Preview unavailable', { status: 403 });
+  }
+
+  return Response.json({ report: 'Preview report' });
+}
+```
+
+If your authentication code already loaded the user's database record, skip the extra lookup. Pass the stored ID array to `resolveFeatures` and reuse the resulting set within this request.
+
+```ts
+const enabled = flags.resolveFeatures(user.enabledFeatures);
+const canPreview = enabled.has(preview.id);
+```
+
+`resolveFeatures` makes no queries and ignores unregistered IDs. Use only a trusted server record for the signed-in user. Your app controls how often that record is refreshed.
 
 ## Server API
 
-Authorize operators before invoking these methods from an admin service. The methods run on the server and do not authenticate the caller themselves.
+All methods return feature definitions in registration order. Assigning or removing a feature returns the user's updated list.
 
 ```ts
 const email = 'alex@example.com';
 const body = { email, featureId: preview.id };
 
-await auth.api.listFeatures();
-await auth.api.assignFeature({ body });
-await auth.api.listUserFeatures({ body: { email } });
-await auth.api.removeFeature({ body });
+await auth.api.listFeatures(); // All registered features
+await auth.api.assignFeature({ body }); // Enable the preview
+await auth.api.listUserFeatures({ body: { email } }); // Alex's enabled features
+await auth.api.removeFeature({ body }); // Disable the preview
 ```
 
-Each method returns feature definitions in registration order. A mutation returns the user's resulting assignments. Emails match case-insensitively. Missing users return 404. Ambiguous users and concurrent changes return 409 without a retry. Retired IDs are ignored on reads and removed on the next write. Avoid reusing retired IDs.
+Email matching is case-insensitive. Missing users return 404. Multiple matches or concurrent changes return 409 without an automatic retry.
 
-## Request integration
-
-Use `flags.resolveFeatures(user.enabledFeatures)` with a trusted database record already loaded during authentication. Keep the resulting set in private request state and call `enabled.has(preview.id)` to check access. Resolution itself makes no queries. The host owns session loading and freshness.
+Avoid reusing retired IDs. The plugin ignores them on reads and removes them on the next assignment change.
 
 ## Development
 
-Use Node from `.node-version`, pnpm and Just. Run `just ready` for formatting, lint, type checks and SQLite integration tests. Run `just compile` to build the ESM package and declarations. The database adapter must support JSON equality and conditional updates. Verify these operations with your adapter before rollout.
+Use Node from `.node-version`, pnpm and Just. Run `just ready` for formatting, lint, type checks and SQLite integration tests. Run `just compile` to build the ESM package and declarations.
