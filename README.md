@@ -4,7 +4,7 @@ Enable features for individual Better Auth users. Features start off for everyon
 
 ## Install
 
-Requires `better-auth@^1.7.32`.
+Requires `better-auth@^1.7.31`.
 
 ```sh
 npm install @kamaalio/better-auth-features
