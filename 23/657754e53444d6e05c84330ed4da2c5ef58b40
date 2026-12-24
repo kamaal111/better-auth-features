@@ -1,0 +1,21 @@
+AGENTS.md
+  s_78fe38f3a9c63d::t_9395b238a8d038 8
+pnpm-lock.yaml
+  s_78fe38f3a9c63d::t_84e783e5e9d7c5 218,2588,2596,2603,2712,3817,3829,3832,3843
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "23657754e53444d6e05c84330ed4da2c5ef58b40",
+  "prompts": {},
+  "sessions": {
+    "s_78fe38f3a9c63d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a933-cc47-73f0-8870-431c96bd8b24",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
