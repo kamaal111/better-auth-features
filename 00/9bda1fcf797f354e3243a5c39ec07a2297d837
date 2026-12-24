@@ -1,0 +1,24 @@
+package.json
+  s_4205944e1c69d0::t_ecbda06874f19c 49
+  s_4205944e1c69d0::t_f075cb87dd4903 41
+pnpm-lock.yaml
+  s_4205944e1c69d0::t_70c05498c4af52 202-203,243-244,257-258,260,267-268,270,277-278,280,283-284,286,293-294,296,306-307,309,1041-1042,2150,2161,2163,2166,2168,2173,2175,2178,2180,2183,2185,2188,2190,2689,2691-2697
+README.md
+  s_4205944e1c69d0::t_ecbda06874f19c 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "009bda1fcf797f354e3243a5c39ec07a2297d837",
+  "prompts": {},
+  "sessions": {
+    "s_4205944e1c69d0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a89e-2b28-77a2-9a0d-91b7408206c2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": null
+    }
+  }
+}
