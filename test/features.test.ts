@@ -42,6 +42,12 @@ test('preserves application-defined IDs exactly', () => {
   expect([...registry.resolveFeatures(ids)]).toEqual(ids);
 });
 
+test('preserves surrounding whitespace and custom feature metadata', () => {
+  const definition = { id: ' pro ', title: ' Pro ', description: ' Access ', group: 'billing' };
+
+  expect(defineFeature(definition)).toEqual(definition);
+});
+
 test('validates definitions and resolves only known IDs', () => {
   expect(Object.isFrozen(first)).toBe(true);
 
