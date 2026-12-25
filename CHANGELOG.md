@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/kamaal111/better-auth-features/compare/0.2.0...0.2.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **features:** validate feature definitions with Zod ([5d5df8a](https://github.com/kamaal111/better-auth-features/commit/5d5df8a808a39a027aae4e87fc6d19b7bb1b621d))
+
 ## [0.2.0](https://github.com/kamaal111/better-auth-features/compare/0.1.2...0.2.0) (2026-12-24)
 
 
