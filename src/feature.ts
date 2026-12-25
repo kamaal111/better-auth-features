@@ -1,4 +1,14 @@
+import { z } from 'zod';
+
 import type { NonBlank } from './non-blank.js';
+
+const nonBlank = z.string().regex(/\S/);
+
+const featureSchema = z.object({
+  id: nonBlank,
+  title: nonBlank,
+  description: nonBlank,
+});
 
 export interface FeatureDefinition<
   Id extends string = string,
@@ -17,7 +27,7 @@ export function defineFeature<const T extends FeatureDefinition>(
 }
 
 export function freezeFeature<T extends FeatureDefinition>(feature: T) {
-  if (!feature.id.trim() || !feature.title.trim() || !feature.description.trim()) {
+  if (!featureSchema.safeParse(feature).success) {
     throw new TypeError('Feature ID, title and description must be nonblank');
   }
 
